@@ -1,0 +1,16 @@
+name: Release Plugin
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    uses: Little-Princess-Studio/medot-official-plugin-registry/.github/workflows/publish-plugin.yml@main
+    with:
+      plugin_name: 'H3 Image'
+      plugin_description: 'H3 image generation models and pixel reference capabilities for Medot.'
+      target: 'any'
+    secrets: inherit
